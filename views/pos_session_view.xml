@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_session_tree_inherit_balances" model="ir.ui.view">
+        <field name="name">pos.session.list.view.inherit.balances</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stop_at']" position="after">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="opening_balance"
+                       string="Starting Balance"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"
+                       optional="show"/>
+                <field name="closing_balance"
+                       string="Ending Balance"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"
+                       optional="show"/>
+                <field name="theoretical_closing_balance"
+                       string="Theoretical Closing Balance"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"
+                       optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
